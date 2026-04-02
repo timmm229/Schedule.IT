@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Schedule.IT — Effortless Scheduling{% endblock %}
+
+{% block body %}
+<div class="landing">
+    <nav class="landing-nav">
+        <div class="logo">
+            <span class="logo-icon">&#128197;</span>
+            <span class="logo-text">Schedule<span class="logo-dot">.IT</span></span>
+        </div>
+        <a href="/dashboard" class="btn btn-outline">Dashboard</a>
+    </nav>
+
+    <main class="hero">
+        <div class="hero-content">
+            <h1>Scheduling<br><span class="gradient-text">made simple.</span></h1>
+            <p class="hero-sub">Create a booking link, share it, and let people pick a time that works. You get notified instantly.</p>
+            <div class="hero-actions">
+                <a href="/dashboard" class="btn btn-primary btn-lg">Get Started</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-card card-1">
+                <div class="mini-cal-header">April 2026</div>
+                <div class="mini-cal-grid">
+                    <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+                    <span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                    <span>6</span><span>7</span><span>8</span><span class="cal-active">9</span><span>10</span><span>11</span><span>12</span>
+                    <span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span>
+                </div>
+            </div>
+            <div class="floating-card card-2">
+                <div class="slot-preview">
+                    <div class="slot-dot"></div>
+                    <span>10:00 AM — Booked</span>
+                </div>
+                <div class="slot-preview slot-open">
+                    <div class="slot-dot dot-open"></div>
+                    <span>11:00 AM — Available</span>
+                </div>
+                <div class="slot-preview slot-open">
+                    <div class="slot-dot dot-open"></div>
+                    <span>2:00 PM — Available</span>
+                </div>
+            </div>
+            <div class="floating-card card-3">
+                <div class="notif-icon">&#9993;</div>
+                <span>New booking from <strong>Jane D.</strong></span>
+            </div>
+        </div>
+    </main>
+
+    <section class="features">
+        <div class="feature">
+            <div class="feature-icon">&#128279;</div>
+            <h3>Share a Link</h3>
+            <p>Send your personal booking page via email or text.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">&#9201;</div>
+            <h3>Pick a Time</h3>
+            <p>Guests choose 30 or 60 minute slots from your availability.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">&#128232;</div>
+            <h3>Get Notified</h3>
+            <p>Instant email when someone books with you.</p>
+        </div>
+    </section>
+</div>
+{% endblock %}

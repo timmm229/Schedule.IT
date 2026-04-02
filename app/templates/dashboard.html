@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Schedule.IT{% endblock %}
+
+{% block body %}
+<div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="/" class="logo">
+                <span class="logo-icon">&#128197;</span>
+                <span class="logo-text">Schedule<span class="logo-dot">.IT</span></span>
+            </a>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-tab="bookings">
+                <span class="nav-icon">&#128198;</span>
+                Bookings
+            </button>
+            <button class="nav-item" data-tab="links">
+                <span class="nav-icon">&#128279;</span>
+                Links
+            </button>
+            <button class="nav-item" data-tab="availability">
+                <span class="nav-icon">&#128336;</span>
+                Availability
+            </button>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Bookings Tab -->
+        <section class="tab-content active" id="tab-bookings">
+            <div class="content-header">
+                <h1>Upcoming Bookings</h1>
+            </div>
+            <div class="bookings-list" id="bookings-list">
+                {% if bookings %}
+                    {% for b in bookings %}
+                    <div class="booking-card" data-id="{{ b.id }}">
+                        <div class="booking-date">
+                            <span class="booking-day">{{ b.start_time.strftime('%d') }}</span>
+                            <span class="booking-month">{{ b.start_time.strftime('%b') }}</span>
+                        </div>
+                        <div class="booking-info">
+                            <h3>{{ b.schedule_link.title }}</h3>
+                            <p class="booking-guest">{{ b.guest_name }} &middot; {{ b.guest_email }}</p>
+                            <p class="booking-time">{{ b.start_time.strftime('%I:%M %p') }} - {{ b.end_time.strftime('%I:%M %p') }} ({{ b.duration_minutes }}min)</p>
+                            {% if b.guest_note %}<p class="booking-note">"{{ b.guest_note }}"</p>{% endif %}
+                        </div>
+                        <button class="btn btn-sm btn-danger cancel-booking" data-id="{{ b.id }}">Cancel</button>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <div class="empty-icon">&#128198;</div>
+                        <h3>No upcoming bookings</h3>
+                        <p>Create a scheduling link and share it to start getting bookings.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Links Tab -->
+        <section class="tab-content" id="tab-links">
+            <div class="content-header">
+                <h1>Scheduling Links</h1>
+                <button class="btn btn-primary" id="create-link-btn">+ New Link</button>
+            </div>
+
+            <!-- Create Link Modal -->
+            <div class="modal-overlay" id="create-link-modal" style="display:none;">
+                <div class="modal">
+                    <div class="modal-header">
+                        <h2>Create Scheduling Link</h2>
+                        <button class="modal-close" id="close-modal">&times;</button>
+                    </div>
+                    <form id="create-link-form">
+                        <div class="form-group">
+                            <label>Meeting Title</label>
+                            <input type="text" id="link-title" placeholder="e.g. Quick Chat, Interview, Consultation" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description (optional)</label>
+                            <textarea id="link-description" placeholder="What is this meeting about?" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Duration</label>
+                            <div class="duration-picker">
+                                <button type="button" class="duration-option active" data-duration="30">30 min</button>
+                                <button type="button" class="duration-option" data-duration="60">60 min</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Create Link</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="links-list" id="links-list">
+                {% for link in links %}
+                <div class="link-card {% if not link.is_active %}link-inactive{% endif %}">
+                    <div class="link-info">
+                        <h3>{{ link.title }}</h3>
+                        <p class="link-duration">{{ link.duration_minutes }} minutes</p>
+                        {% if link.description %}<p class="link-desc">{{ link.description }}</p>{% endif %}
+                    </div>
+                    <div class="link-actions">
+                        {% if link.is_active %}
+                        <div class="link-url-box">
+                            <input type="text" readonly value="{{ app_url }}/book/{{ link.token }}" class="link-url-input">
+                            <button class="btn btn-sm btn-outline copy-link" data-url="{{ app_url }}/book/{{ link.token }}">Copy</button>
+                        </div>
+                        <button class="btn btn-sm btn-danger delete-link" data-id="{{ link.id }}">Deactivate</button>
+                        {% else %}
+                        <span class="badge badge-inactive">Inactive</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">&#128279;</div>
+                    <h3>No scheduling links yet</h3>
+                    <p>Create your first link to start sharing your availability.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Availability Tab -->
+        <section class="tab-content" id="tab-availability">
+            <div class="content-header">
+                <h1>Set Your Availability</h1>
+                <button class="btn btn-primary" id="save-availability">Save Changes</button>
+            </div>
+            <p class="section-desc">Define when you're available for meetings. Guests will only see open slots during these windows.</p>
+            <div class="availability-grid" id="availability-grid">
+                <!-- Built by JS -->
+            </div>
+        </section>
+    </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

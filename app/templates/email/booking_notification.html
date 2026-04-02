@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f7fb; margin: 0; padding: 20px; }
+        .container { max-width: 500px; margin: 0 auto; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+        .header { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; padding: 24px; text-align: center; }
+        .header h1 { margin: 0; font-size: 20px; }
+        .body { padding: 24px; }
+        .detail { display: flex; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+        .detail:last-child { border-bottom: none; }
+        .label { color: #888; width: 100px; font-size: 13px; }
+        .value { color: #333; font-weight: 500; font-size: 14px; }
+        .footer { text-align: center; padding: 16px; color: #aaa; font-size: 12px; }
+        a { color: #6366f1; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>New Booking Received</h1>
+        </div>
+        <div class="body">
+            <div class="detail">
+                <span class="label">Meeting</span>
+                <span class="value">{{ link.title }}</span>
+            </div>
+            <div class="detail">
+                <span class="label">Guest</span>
+                <span class="value">{{ booking.guest_name }}</span>
+            </div>
+            <div class="detail">
+                <span class="label">Email</span>
+                <span class="value"><a href="mailto:{{ booking.guest_email }}">{{ booking.guest_email }}</a></span>
+            </div>
+            <div class="detail">
+                <span class="label">Date</span>
+                <span class="value">{{ date_str }}</span>
+            </div>
+            <div class="detail">
+                <span class="label">Time</span>
+                <span class="value">{{ time_str }}</span>
+            </div>
+            <div class="detail">
+                <span class="label">Duration</span>
+                <span class="value">{{ booking.duration_minutes }} minutes</span>
+            </div>
+            {% if booking.guest_note %}
+            <div class="detail">
+                <span class="label">Note</span>
+                <span class="value">{{ booking.guest_note }}</span>
+            </div>
+            {% endif %}
+        </div>
+        <div class="footer">
+            <a href="{{ app_url }}/dashboard">View in Schedule.IT Dashboard</a><br>
+            Sent by Schedule.IT
+        </div>
+    </div>
+</body>
+</html>

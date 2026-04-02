@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Book a Time — {{ link.title }}{% endblock %}
+
+{% block body %}
+<div class="booking-page">
+    <div class="booking-container">
+        <!-- Left: Info Panel -->
+        <div class="booking-sidebar">
+            <div class="booking-logo">
+                <span class="logo-icon">&#128197;</span>
+                <span class="logo-text">Schedule<span class="logo-dot">.IT</span></span>
+            </div>
+            <div class="meeting-info">
+                <p class="meeting-host">{{ owner_name }}</p>
+                <h1>{{ link.title }}</h1>
+                {% if link.description %}
+                <p class="meeting-desc">{{ link.description }}</p>
+                {% endif %}
+                <div class="meeting-meta">
+                    <span class="meta-item">
+                        <span class="meta-icon">&#9201;</span>
+                        {{ link.duration_minutes }} minutes
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Calendar & Slots -->
+        <div class="booking-main">
+            <div class="booking-step active" id="step-date">
+                <h2>Select a Date</h2>
+                <div class="calendar-nav">
+                    <button class="cal-nav-btn" id="cal-prev">&larr;</button>
+                    <span class="cal-month" id="cal-month-label"></span>
+                    <button class="cal-nav-btn" id="cal-next">&rarr;</button>
+                </div>
+                <div class="calendar" id="calendar"></div>
+            </div>
+
+            <div class="booking-step" id="step-time" style="display:none;">
+                <div class="step-back">
+                    <button class="btn btn-text" id="back-to-date">&larr; Back to calendar</button>
+                    <span class="selected-date" id="selected-date-label"></span>
+                </div>
+                <h2>Pick a Time</h2>
+                <div class="time-slots" id="time-slots">
+                    <div class="loading">Loading available times...</div>
+                </div>
+            </div>
+
+            <div class="booking-step" id="step-confirm" style="display:none;">
+                <div class="step-back">
+                    <button class="btn btn-text" id="back-to-time">&larr; Back to times</button>
+                </div>
+                <h2>Your Details</h2>
+                <div class="confirm-summary" id="confirm-summary"></div>
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label>Your Name *</label>
+                        <input type="text" id="guest-name" required placeholder="Jane Smith">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" id="guest-email" required placeholder="jane@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Note (optional)</label>
+                        <textarea id="guest-note" rows="3" placeholder="Anything you'd like to share ahead of time?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-lg" id="confirm-btn">Confirm Booking</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.SCHEDULE_TOKEN = "{{ link.token }}";
+    window.SCHEDULE_DURATION = {{ link.duration_minutes }};
+</script>
+<script src="{{ url_for('static', filename='js/book.js') }}"></script>
+{% endblock %}
